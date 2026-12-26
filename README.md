@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Live2D in Next.js
 
-## Getting Started
+<img src=".github/viewer.webp" alt="The viewer with Mao, a girl in a witch hat, in the middle of a motion. On the right, buttons with her motions and expressions" width="100%" />
 
-First, run the development server:
+**[Open it](https://live2d-next.vercel.app)** · Live2D's sample characters in a Next.js page. They follow the pointer, react when you click them, and play any motion or expression you pick.
+
+It is a proof of concept of how to show a Live2D model in React and clean everything up when the visitor leaves the page.
+
+## Running it
+
+With Node 20 or newer:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. The models come from the internet, so it needs a connection.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [`useLive2D.ts`](src/components/useLive2D.ts) does all the work: it loads the Cubism Core, draws the model with [pixi-live2d-display](https://github.com/guansss/pixi-live2d-display) on PixiJS 6, fits it to the space there is, and destroys everything when the page closes.
+- [`Viewer.tsx`](src/components/Viewer.tsx) is the interface. The buttons are made from what the model file declares, so another model needs no new code.
+- [`models.ts`](src/lib/models.ts) has the list. To try another Cubism 3 or 4 model, add its name and the address of its `.model3.json`.
 
-## Learn More
+Two things to know before copying this: the Cubism Core has to be on the page *before* `pixi-live2d-display` is imported, and the import has to be `pixi-live2d-display/cubism4`, or it also asks for the old Cubism 2 runtime.
 
-To learn more about Next.js, take a look at the following resources:
+## Live2D's files are not here
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Cubism Core and the models belong to Live2D Inc., and their licence does not allow handing them out. The page loads both from Live2D: the Core from [their server](https://docs.live2d.com/en/cubism-sdk-manual/cubism-core-api-reference/) and the models from their [CubismWebSamples](https://github.com/Live2D/CubismWebSamples) repository. Read the [terms of the sample models](https://www.live2d.com/en/learn/sample/model-terms/) before using them in your project.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This content uses sample data owned and copyrighted by Live2D Inc.
